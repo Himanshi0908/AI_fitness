@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI-powered fitness experience for athletes and coaches">
+  <title>AI Fitness - Smart Workout Tracking</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-content">
+        <h1 class="app-title">AI Fitness</h1>
+        <div class="role-switcher">
+          <button class="role-btn active" data-role="athlete" id="athleteRoleBtn">Athlete</button>
+          <button class="role-btn" data-role="coach" id="coachRoleBtn">Coach</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Screen 1: Workout Input -->
+    <div class="screen active" id="workoutInputScreen">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">💪</div>
+          <div>
+            <h2 class="card-title">Log Workout</h2>
+            <p class="card-subtitle">Track your training session</p>
+          </div>
+        </div>
+
+        <form id="workoutForm">
+          <!-- Workout Type -->
+          <div class="form-group">
+            <label class="form-label">Workout Type</label>
+            <div class="workout-types">
+              <div class="workout-type-card" data-type="Cardio">
+                <div class="workout-type-icon">🏃</div>
+                <div class="workout-type-name">Cardio</div>
+              </div>
+              <div class="workout-type-card" data-type="Strength">
+                <div class="workout-type-icon">🏋️</div>
+                <div class="workout-type-name">Strength</div>
+              </div>
+              <div class="workout-type-card" data-type="HIIT">
+                <div class="workout-type-icon">⚡</div>
+                <div class="workout-type-name">HIIT</div>
+              </div>
+              <div class="workout-type-card" data-type="Yoga">
+                <div class="workout-type-icon">🧘</div>
+                <div class="workout-type-name">Yoga</div>
+              </div>
+              <div class="workout-type-card" data-type="Sports">
+                <div class="workout-type-icon">⚽</div>
+                <div class="workout-type-name">Sports</div>
+              </div>
+              <div class="workout-type-card" data-type="Other">
+                <div class="workout-type-icon">🎯</div>
+                <div class="workout-type-name">Other</div>
+              </div>
+            </div>
+            <input type="hidden" id="workoutType" name="workoutType" required>
+          </div>
+
+          <!-- Duration -->
+          <div class="form-group">
+            <label class="form-label" for="duration">Duration (minutes)</label>
+            <input type="number" class="form-input" id="duration" name="duration" min="1" max="300"
+              placeholder="e.g., 45" required>
+          </div>
+
+          <!-- Intensity -->
+          <div class="form-group">
+            <label class="form-label" for="intensity">Intensity Level</label>
+            <input type="range" class="intensity-slider" id="intensity" name="intensity" min="1" max="10" value="5">
+            <span class="intensity-value" id="intensityValue">5</span>
+            <div class="intensity-labels">
+              <span>Light</span>
+              <span>Moderate</span>
+              <span>Intense</span>
+            </div>
+          </div>
+
+          <!-- Heart Rate (Optional) -->
+          <div class="form-group">
+            <label class="form-label" for="heartRate">Average Heart Rate (optional)</label>
+            <input type="number" class="form-input" id="heartRate" name="heartRate" min="40" max="220"
+              placeholder="e.g., 145">
+          </div>
+
+          <!-- Notes -->
+          <div class="form-group">
+            <label class="form-label" for="notes">Workout Notes</label>
+            <textarea class="form-textarea" id="notes" name="notes"
+              placeholder="How did you feel? Any achievements or challenges?"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full" id="submitWorkoutBtn">
+            <span class="btn-icon">✓</span>
+            Complete Workout
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Screen 2: AI Feedback (Athlete) -->
+    <div class="screen" id="feedbackScreen">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">🎯</div>
+          <div>
+            <h2 class="card-title">AI Insights</h2>
+            <p class="card-subtitle">Your personalized feedback</p>
+          </div>
+        </div>
+
+        <!-- Performance Summary -->
+        <div class="feedback-section">
+          <h3 class="section-title">
+            <span class="section-icon">📊</span>
+            Performance Summary
+          </h3>
+          <div id="performanceSummary"></div>
+        </div>
+
+        <!-- Key Metrics -->
+        <div class="feedback-section">
+          <h3 class="section-title">
+            <span class="section-icon">📈</span>
+            Key Metrics
+          </h3>
+          <div class="metric-grid" id="keyMetrics"></div>
+        </div>
+
+        <!-- Improvement Tips -->
+        <div class="feedback-section">
+          <h3 class="section-title">
+            <span class="section-icon">💡</span>
+            Improvement Tips
+          </h3>
+          <ul class="tip-list" id="improvementTips"></ul>
+        </div>
+
+        <!-- Recovery Suggestion -->
+        <div class="feedback-section">
+          <h3 class="section-title">
+            <span class="section-icon">🌙</span>
+            Recovery Plan
+          </h3>
+          <div id="recoveryPlan"></div>
+        </div>
+
+        <button class="btn btn-primary btn-full" id="nextWorkoutBtn">
+          <span class="btn-icon">🚀</span>
+          Next Workout Plan
+        </button>
+        <button class="btn btn-secondary btn-full mt-md" id="backToInputBtn">
+          <span class="btn-icon">←</span>
+          Log Another Workout
+        </button>
+      </div>
+    </div>
+
+    <!-- Screen 3: Coach Review -->
+    <div class="screen" id="coachScreen">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">👨‍🏫</div>
+          <div>
+            <h2 class="card-title">Athlete Overview</h2>
+            <p class="card-subtitle">AI-assisted coaching insights</p>
+          </div>
+        </div>
+
+        <!-- Workout History -->
+        <div class="feedback-section">
+          <h3 class="section-title">
+            <span class="section-icon">📅</span>
+            Recent Workouts
+          </h3>
+          <div class="workout-history" id="workoutHistory"></div>
+        </div>
+
+        <!-- AI Patterns -->
+        <div class="feedback-section">
+          <h3 class="section-title">
+            <span class="section-icon">🔍</span>
+            AI-Detected Patterns
+          </h3>
+          <div id="aiPatterns"></div>
+        </div>
+
+        <!-- Risk Identification -->
+        <div class="feedback-section">
+          <h3 class="section-title">
+            <span class="section-icon">⚠️</span>
+            Risk Assessment
+          </h3>
+          <div id="riskAssessment"></div>
+        </div>
+
+        <!-- Coaching Suggestions -->
+        <div class="feedback-section">
+          <h3 class="section-title">
+            <span class="section-icon">💬</span>
+            Coaching Suggestions
+          </h3>
+          <ul class="tip-list" id="coachingSuggestions"></ul>
+        </div>
+
+        <button class="btn btn-primary btn-full" id="adjustPlanBtn">
+          <span class="btn-icon">⚙️</span>
+          Adjust Training Plan
+        </button>
+      </div>
+    </div>
+
+    <!-- Screen 4: Shared Insights / Action -->
+    <div class="screen" id="actionScreen">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">🎯</div>
+          <div>
+            <h2 class="card-title">Next Steps</h2>
+            <p class="card-subtitle">Your personalized action plan</p>
+          </div>
+        </div>
+
+        <!-- Next Workout Recommendation -->
+        <div class="feedback-section">
+          <h3 class="section-title">
+            <span class="section-icon">🏃‍♂️</span>
+            Next Workout Recommendation
+          </h3>
+          <div id="nextWorkoutRec"></div>
+        </div>
+
+        <!-- Focus Area -->
+        <div class="feedback-section">
+          <h3 class="section-title">
+            <span class="section-icon">🎯</span>
+            Focus Areas
+          </h3>
+          <div id="focusAreas"></div>
+        </div>
+
+        <!-- Progress Overview -->
+        <div class="feedback-section">
+          <h3 class="section-title">
+            <span class="section-icon">📊</span>
+            Progress Overview
+          </h3>
+          <div class="metric-grid" id="progressMetrics"></div>
+        </div>
+
+        <button class="btn btn-primary btn-full" id="saveInsightBtn">
+          <span class="btn-icon">💾</span>
+          Save Insight
+        </button>
+        <button class="btn btn-secondary btn-full mt-md" id="shareCoachBtn">
+          <span class="btn-icon">📤</span>
+          Share with Coach
+        </button>
+        <button class="btn btn-secondary btn-full mt-md" id="backHomeBtn">
+          <span class="btn-icon">🏠</span>
+          Back to Home
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
